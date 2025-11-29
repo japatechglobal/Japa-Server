@@ -87,14 +87,11 @@ export const post_jobs = async_runner(async (req: Request, res: Response) => {
       location,
       job_type,
       company_name,
-      technology,
       salary_range,
       experience,
       about,
       what_you_will_be_doing,
       what_we_are_lookin_for,
-      nice_to_have,
-      skills,
       category,
       ideal_candidate,
       applicants,
@@ -105,15 +102,12 @@ export const post_jobs = async_runner(async (req: Request, res: Response) => {
       location,
       job_type,
       company_name,
-      technology,
       salary_range,
       experience,
       category,
       about,
       what_you_will_be_doing,
       what_we_are_lookin_for,
-      nice_to_have,
-      skills,
       ideal_candidate,
       applicants,
       link,
@@ -137,14 +131,11 @@ export const edit_jobs = async_runner(async (req: Request, res: Response) => {
       location,
       job_type,
       company_name,
-      technology,
       salary_range,
       experience,
       about,
       what_you_will_be_doing,
       what_we_are_lookin_for,
-      nice_to_have,
-      skills,
       category,
       ideal_candidate,
       applicants,
@@ -158,15 +149,12 @@ export const edit_jobs = async_runner(async (req: Request, res: Response) => {
         location,
         job_type,
         company_name,
-        technology,
         salary_range,
         experience,
         category,
         about,
         what_you_will_be_doing,
         what_we_are_lookin_for,
-        nice_to_have,
-        skills,
         ideal_candidate,
         applicants,
         link,
@@ -189,6 +177,15 @@ export const delete_jobs = async_runner(async (req: Request, res: Response) => {
   const delete_one = await Jobs.deleteOne({ _id });
   return res.json({
     message: delete_one ? "Deleted" : "please retry",
+  });
+});
+
+//hello....
+export const delete_user = async_runner(async (req: Request, res: Response) => {
+  const { _id } = req.body;
+  const delete_one = await Users.deleteOne({ _id });
+  return res.json({
+    message: delete_one ? "User deleted successfully" : "Failed to delete user, please retry",
   });
 });
 
